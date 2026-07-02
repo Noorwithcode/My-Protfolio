@@ -1,0 +1,6 @@
+{
+  "name": "Terminal Portfolio",
+  "description": "An interactive, highly polished, and aesthetic terminal-themed developer portfolio.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

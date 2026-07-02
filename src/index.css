@@ -1,0 +1,128 @@
+@import "tailwindcss";
+
+@import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400;500;600;700&family=Orbitron:wght@400;500;600;700;800;900&family=Share+Tech+Mono&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap');
+
+@theme {
+  --font-sans: "Fira Code", "JetBrains Mono", ui-monospace, monospace;
+  --font-mono: "Fira Code", "JetBrains Mono", ui-monospace, monospace;
+  --font-display: "Orbitron", "Share Tech Mono", monospace;
+  
+  --color-terminal-bg: #050705;
+  --color-terminal-green: #39ff14;
+  --color-terminal-green-dim: #1b8a10;
+  --color-terminal-amber: #ffb000;
+  --color-terminal-cyan: #00f0ff;
+  --color-terminal-dim: #6b826b;
+}
+
+@layer utilities {
+  /* Glowing elements */
+  .terminal-glow-green {
+    box-shadow: 0 0 15px rgba(57, 255, 20, 0.15), inset 0 0 10px rgba(57, 255, 20, 0.05);
+  }
+  .terminal-glow-amber {
+    box-shadow: 0 0 15px rgba(255, 176, 0, 0.15), inset 0 0 10px rgba(255, 176, 0, 0.05);
+  }
+  .terminal-glow-cyan {
+    box-shadow: 0 0 15px rgba(0, 240, 255, 0.15), inset 0 0 10px rgba(0, 240, 255, 0.05);
+  }
+  
+  .glow-text-green {
+    text-shadow: 0 0 5px rgba(57, 255, 20, 0.6), 0 0 10px rgba(57, 255, 20, 0.3);
+  }
+  .glow-text-amber {
+    text-shadow: 0 0 5px rgba(255, 176, 0, 0.6), 0 0 10px rgba(255, 176, 0, 0.3);
+  }
+  .glow-text-cyan {
+    text-shadow: 0 0 5px rgba(0, 240, 255, 0.6), 0 0 10px rgba(0, 240, 255, 0.3);
+  }
+
+  /* Custom styling for scanlines and CRT effects */
+  .crt-overlay::after {
+    content: " ";
+    display: block;
+    position: fixed;
+    top: 0; left: 0; bottom: 0; right: 0;
+    background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+    aspect-ratio: auto;
+    background-size: 100% 4px, 6px 100%;
+    pointer-events: none;
+    z-index: 99;
+  }
+
+  /* Custom terminal scrollbars */
+  .scrollbar-terminal::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  .scrollbar-terminal::-webkit-scrollbar-track {
+    background: #050705;
+    border-left: 1px solid rgba(57, 255, 20, 0.1);
+  }
+  .scrollbar-terminal::-webkit-scrollbar-thumb {
+    background: rgba(57, 255, 20, 0.3);
+    border-radius: 3px;
+  }
+  .scrollbar-terminal::-webkit-scrollbar-thumb:hover {
+    background: rgba(57, 255, 20, 0.6);
+  }
+}
+
+/* Animations */
+@keyframes blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+@keyframes scanline-anim {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100%); }
+}
+
+@keyframes subtle-flicker {
+  0%, 100% { opacity: 0.99; }
+  33% { opacity: 0.96; }
+  66% { opacity: 0.98; }
+  85% { opacity: 0.95; }
+}
+
+@keyframes noise-flicker {
+  0% { transform: translate(0, 0); }
+  10% { transform: translate(-1px, -1px); }
+  20% { transform: translate(1px, 1px); }
+  30% { transform: translate(-2px, 0); }
+  40% { transform: translate(2px, -1px); }
+  50% { transform: translate(-1px, 2px); }
+  60% { transform: translate(1px, -2px); }
+  70% { transform: translate(-2px, -1px); }
+  80% { transform: translate(2px, 1px); }
+  90% { transform: translate(-1px, -2px); }
+  100% { transform: translate(0, 0); }
+}
+
+.blink-cursor {
+  animation: blink 1s step-end infinite;
+}
+
+.scanline-effect {
+  animation: scanline-anim 8s linear infinite;
+}
+
+.crt-flicker {
+  animation: subtle-flicker 0.15s infinite;
+}
+
+::selection {
+  background: #39ff14;
+  color: #050705;
+}
+
+/* Background grid styling */
+.cyber-grid {
+  background-image: 
+    linear-gradient(rgba(57, 255, 20, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(57, 255, 20, 0.05) 1px, transparent 1px);
+  background-size: 40px 40px;
+  background-position: center;
+}
+
